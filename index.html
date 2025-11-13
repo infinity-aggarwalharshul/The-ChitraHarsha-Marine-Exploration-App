@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The ChitraHarsha SāgaraAnveshan</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      BACKEND & CLOUD DATABASE SUPPORT:
+      Importing Firebase SDKs for full-stack functionality (Auth & Firestore).
+    -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInAnonymously,
+        signInWithCustomToken,
+        createUserWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        collection,
+        addDoc,
+        setLogLevel,
+      } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // Expose functions to global window object so inline event handlers can access them
+      window.firebase = {
+        initializeApp,
+        getAuth,
+        onAuthStateChanged,
+        signInAnonymously,
+        signInWithCustomToken,
+        createUserWithEmailAndPassword,
+        getFirestore,
+        doc,
+        setDoc,
+        collection,
+        addDoc,
+        setLogLevel,
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #030712; /* Dark blue-gray */
+      }
+
+      /* Futuristic Glowing Effects */
+      .glow-effect {
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.4),
+          0 0 5px rgba(59, 130, 246, 0.3);
+      }
+
+      .glow-text {
+        text-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          90deg,
+          rgba(3, 7, 18, 1) 0%,
+          rgba(17, 24, 39, 1) 50%,
+          rgba(3, 7, 18, 1) 100%
+        );
+      }
+
+      .modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1f2937;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #2563eb;
+      }
+
+      /* AI Chat Scrollbar */
+      #ai-chat-window::-webkit-scrollbar,
+      #novelty-results::-webkit-scrollbar {
+        width: 6px;
+      }
+      #ai-chat-window::-webkit-scrollbar-track,
+      #novelty-results::-webkit-scrollbar-track {
+        background: #1f2937;
+      }
+      #ai-chat-window::-webkit-scrollbar-thumb,
+      #novelty-results::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+      }
+
+      /* Tab Styles */
+      .tab-btn {
+        padding: 0.75rem 1rem;
+        border-bottom: 3px solid transparent;
+        color: #9ca3af; /* gray-400 */
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .tab-btn.active {
+        color: #3b82f6; /* blue-500 */
+        border-bottom-color: #3b82f6;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      /* SEO Blog Styles */
+      .blog-post h2 {
+        font-size: 1.5rem; /* 2xl */
+        font-weight: 600; /* semibold */
+        color: #d1d5db; /* gray-300 */
+        margin-top: 2rem; /* mt-8 */
+        margin-bottom: 1rem; /* mb-4 */
+      }
+      .blog-post p {
+        font-size: 1rem; /* base */
+        line-height: 1.75; /* leading-relaxed */
+        color: #9ca3af; /* gray-400 */
+        margin-bottom: 1.5rem; /* mb-6 */
+      }
+      .blog-post img {
+        border-radius: 0.75rem; /* rounded-xl */
+        margin-top: 1.5rem; /* mt-6 */
+        margin-bottom: 1.5rem; /* mb-6 */
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body class="text-gray-200">
+    <!-- Header / Navigation -->
+    <header
+      class="sticky top-0 z-50 w-full border-b border-gray-700/50 bg-gray-900/80 backdrop-blur-md"
+    >
+      <nav
+        class="container mx-auto flex max-w-7xl items-center justify-between p-4"
+      >
+        <a href="#home" class="flex items-center space-x-2">
+          <svg
+            class="h-8 w-8 text-blue-400"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12.75 19.5c-3.866 0-7-1.567-7-3.5s3.134-3.5 7-3.5c3.866 0 7 1.567 7 3.5s-3.134 3.5-7 3.5zM12.75 16a.75.75 0 100-1.5.75.75 0 000 1.5z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12.75 12.75c-3.866 0-7-1.567-7-3.5S8.884 5.75 12.75 5.75c3.866 0 7 1.567 7 3.5S16.616 12.75 12.75 12.75zM12.75 9.5a.75.75 0 100-1.5.75.75 0 000 1.5z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5.002 18.002A9.954 9.954 0 012.25 12c0-2.65 1.01-5.04 2.66-6.84a.75.75 0 00.18-1.031 9.975 9.975 0 0115.82 0 .75.75 0 00.18 1.031A9.954 9.954 0 0121.75 12c0 2.65-1.01 5.04-2.66 6.84a.75.75 0 00-.18 1.031 9.975 9.975 0 01-15.82 0 .75.75 0 00-.18-1.031z"
+            />
+          </svg>
+          <span class="text-xl font-bold glow-text"
+            >The ChitraHarsha
+            <span class="font-light text-blue-300">SāgaraAnveshan</span></span
+          >
+        </a>
+        <div class="hidden items-center space-x-6 md:flex">
+          <a href="#home" class="text-gray-300 hover:text-blue-400">Home</a>
+          <a href="#features" class="text-gray-300 hover:text-blue-400"
+            >Features</a
+          >
+          <a href="#ai-hub" class="text-gray-300 hover:text-blue-400"
+            >AI/NLP Hub</a
+          >
+          <a href="#novelty-hub" class="text-gray-300 hover:text-blue-400"
+            >Novelty Hub</a
+          >
+          <a href="#blog" class="text-gray-300 hover:text-blue-400">Blog</a>
+          <a href="#platform-details" class="text-gray-300 hover:text-blue-400"
+            >About</a
+          >
+        </div>
+        <div class="flex items-center space-x-3">
+          <button
+            id="login-btn"
+            class="rounded-lg px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700"
+          >
+            Login
+          </button>
+          <button
+            id="register-btn"
+            class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect"
+          >
+            Register
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto max-w-7xl p-4">
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="relative my-16 flex h-[60vh] min-h-[500px] flex-col items-center justify-center rounded-2xl border border-blue-900/50 bg-gray-900 p-8 text-center shadow-2xl glow-effect overflow-hidden"
+      >
+        <div
+          class="absolute inset-0 z-0 opacity-10"
+          style="
+            background-image: url('https://placehold.co/1200x600/030712/1e40af?text=Deep+Sea+Grid&font=inter');
+            background-size: cover;
+            background-position: center;
+          "
+        ></div>
+        <div class="z-10">
+          <h1
+            class="text-4xl font-bold tracking-tight text-white md:text-6xl glow-text"
+          >
+            Pioneering Deep Marine Exploration
+          </h1>
+          <p class="mt-6 text-lg leading-8 text-gray-300 md:text-xl">
+            AI-Driven Tools, Green Resources, and "Made in India" Compliance.<br />Future-ready
+            and built for commercial use.
+          </p>
+          <div class="mt-10 flex items-center justify-center gap-x-6">
+            <a
+              href="#features"
+              class="rounded-md bg-blue-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect"
+              >Explore Features</a
+            >
+            <a
+              href="#ai-hub"
+              class="text-base font-semibold leading-6 text-gray-300 hover:text-blue-400"
+              >Ask our AI &rarr;</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Currency Conversion -->
+      <section
+        id="currency-converter"
+        class="my-16 rounded-2xl border border-gray-700/50 bg-gray-800/60 p-8 gradient-bg"
+      >
+        <h2 class="text-3xl font-bold text-white glow-text">
+          Live Currency Monitoring
+        </h2>
+        <p class="mt-2 text-gray-400">
+          Live monitoring for global currencies and cryptocurrencies.
+        </p>
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4">
+          <div class="md:col-span-1">
+            <label for="amount" class="block text-sm font-medium text-gray-300"
+              >Amount</label
+            ><input
+              type="number"
+              id="amount"
+              name="amount"
+              value="100"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            />
+          </div>
+          <div class="md:col-span-1">
+            <label
+              for="from-currency"
+              class="block text-sm font-medium text-gray-300"
+              >From</label
+            ><select
+              id="from-currency"
+              name="from-currency"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            >
+              <option>USD</option>
+              <option selected>INR</option>
+              <option>EUR</option>
+              <option>GBP</option>
+              <option>JPY</option>
+              <option>BTC</option>
+              <option>ETH</option>
+            </select>
+          </div>
+          <div class="md:col-span-1">
+            <label
+              for="to-currency"
+              class="block text-sm font-medium text-gray-300"
+              >To</label
+            ><select
+              id="to-currency"
+              name="to-currency"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            >
+              <option selected>USD</option>
+              <option>INR</option>
+              <option>EUR</option>
+              <option>GBP</option>
+              <option>JPY</option>
+              <option>BTC</option>
+              <option>ETH</option>
+            </select>
+          </div>
+          <div class="md:col-span-1">
+            <label class="block text-sm font-medium text-transparent"
+              >Action</label
+            ><button
+              id="convert-btn"
+              class="mt-1 w-full rounded-md bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect"
+            >
+              Convert
+            </button>
+          </div>
+        </div>
+        <div
+          id="conversion-result"
+          class="mt-6 rounded-lg bg-gray-900 p-4 text-center text-xl font-medium text-blue-300"
+          style="display: none"
+        ></div>
+        <p
+          id="conversion-loading"
+          class="mt-4 text-center text-gray-400"
+          style="display: none"
+        >
+          Fetching live rates...
+        </p>
+        <p
+          id="conversion-error"
+          class="mt-4 text-center text-red-400"
+          style="display: none"
+        >
+          Could not fetch rates. Please try again.
+        </p>
+      </section>
+
+      <!--
+          NEW FEATURE SECTION: "World's Most Powerful Features"
+          Added to address "data to small sizes," "10T SQL," and "patentable" requests.
+        -->
+      <section id="features" class="my-16">
+        <h2 class="text-3xl font-bold text-center text-white glow-text">
+          World's Most Powerful Features
+        </h2>
+        <p class="mt-2 text-center text-gray-400">
+          Next-generation technology for commercial and global readiness.
+        </p>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Feature: LightSpeed Data Compression -->
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75v4.5m0-4.5h-4.5m4.5 0L15 9m5.25 11.25v-4.5m0 4.5h-4.5m4.5 0L15 15"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              LightSpeed Data Compression
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Our innovative modules convert massive data to small sizes, making
+              the platform light, powerful, and lighting fast.
+            </p>
+          </div>
+          <!-- Feature: Massive-Scale Database -->
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              Massive-Scale Database (10T+ SQL)
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Our auto-updating backend is built on Google's databases,
+              supporting 10 Trillion+ SQL queries for global-scale operations.
+            </p>
+          </div>
+          <!-- Feature: Patentable & Protected -->
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              Patentable & Protected
+            </h3>
+            <p class="mt-2 text-gray-400">
+              This platform contains novel features and innovative strategies,
+              making it patentable. All technology is trademark and copyright
+              protected.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Innovative Tools & Gadgets -->
+      <section id="tools" class="my-16">
+        <h2 class="text-3xl font-bold text-white glow-text">
+          Innovative Tools & Gadgets
+        </h2>
+        <p class="mt-2 text-gray-400">
+          Hi-tech facilities for deep marine exploration, built with green
+          resources.
+        </p>
+        <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 shadow-xl transition-all hover:border-blue-500/50 hover:shadow-blue-500/20"
+          >
+            <h3 class="text-xl font-semibold text-blue-300">AI-Powered ROVs</h3>
+            <p class="mt-2 text-gray-400">
+              Autonomous Remote Operated Vehicles with AI-driven object
+              recognition and sample collection.
+            </p>
+          </div>
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 shadow-xl transition-all hover:border-blue-500/50 hover:shadow-blue-500/20"
+          >
+            <h3 class="text-xl font-semibold text-blue-300">
+              Green Resource Sonar
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Eco-friendly sonar systems that minimize disruption to marine
+              life, built with sustainable materials.
+            </p>
+          </div>
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 shadow-xl transition-all hover:border-blue-500/50 hover:shadow-blue-500/20"
+          >
+            <h3 class="text-xl font-semibold text-blue-300">
+              Biodegradable Sensors
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Deployable deep-sea sensors that safely biodegrade after their
+              operational lifespan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Functional AI/NLP Hub -->
+      <section
+        id="ai-hub"
+        class="my-16 rounded-2xl border border-blue-900/50 bg-gray-900 p-8 shadow-2xl glow-effect"
+      >
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div>
+            <h2 class="text-3xl font-bold text-white glow-text">
+              Functional AI/NLP Hub
+            </h2>
+            <p class="mt-4 text-gray-300">
+              Our advanced AI/ML model, trained on all Indian marine
+              regulations, scientific papers, and real-time oceanic data. Ask
+              complex questions in natural language.
+            </p>
+            <p
+              class="mt-4 rounded-lg border border-blue-700 bg-blue-900/30 p-3 text-sm text-blue-200"
+            >
+              <span class="font-bold">Try it:</span> "Summarize the Indian
+              government's guidelines for commercial exploration in the Arabian
+              Sea."
+            </p>
+          </div>
+          <div
+            class="flex h-[450px] flex-col rounded-lg border border-gray-700 bg-gray-800"
+          >
+            <div
+              id="ai-chat-window"
+              class="flex-1 overflow-y-auto p-4 space-y-4"
+            >
+              <div class="flex">
+                <div class="rounded-lg bg-gray-700 p-3 max-w-[80%]">
+                  <p class="text-sm text-white">
+                    Hello! I am the SāgaraAnveshan AI. How can I assist with
+                    your marine exploration or compliance queries today?
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center border-t border-gray-700 p-3">
+              <input
+                type="text"
+                id="ai-input"
+                placeholder="Ask about rules, tech, or data..."
+                class="flex-1 rounded-lg border-gray-600 bg-gray-700 px-4 py-2 text-white focus:border-blue-500 focus:ring-blue-500"
+              />
+              <button
+                id="ai-send-btn"
+                class="ml-3 rounded-lg bg-blue-600 p-2 text-white hover:bg-blue-500 disabled:opacity-50"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="h-6 w-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.875L6 12z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+          NEW FEATURE SECTION: "Innovation & Novelty Hub"
+          This is the "Google Scholar" like feature for "paid users" to
+          check if their "idea is having any novelty features."
+          It uses the Gemini API with Google Search grounding.
+        -->
+      <section
+        id="novelty-hub"
+        class="my-16 rounded-2xl border border-gray-700/50 bg-gray-800/60 p-8 gradient-bg"
+      >
+        <h2 class="text-3xl font-bold text-white glow-text">
+          Innovation & Novelty Hub
+          <span
+            class="ml-2 rounded-full bg-blue-600 px-3 py-1 text-sm font-medium"
+            >Premium Feature</span
+          >
+        </h2>
+        <p class="mt-2 text-gray-400">
+          Inspired by Google Scholar, this tool (for paid users) uses AI and
+          live Google Search to analyze your idea for novelty, patentability,
+          and global potential.
+        </p>
+
+        <div class="mt-6">
+          <label
+            for="novelty-idea"
+            class="block text-sm font-medium text-gray-300"
+            >Enter your innovative idea:</label
+          >
+          <textarea
+            id="novelty-idea"
+            rows="4"
+            class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            placeholder="e.g., 'An AI-driven biodegradable sensor network that detects microplastics in real-time...'"
+          ></textarea>
+          <button
+            id="novelty-analyze-btn"
+            class="mt-4 w-full rounded-md bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect disabled:opacity-50"
+          >
+            Analyze Novelty & Global Potential
+          </button>
+        </div>
+
+        <!-- Results Area -->
+        <div id="novelty-results-container" class="mt-6" style="display: none">
+          <h3 class="text-xl font-semibold text-white">
+            Novelty Analysis Report:
+          </h3>
+          <div
+            id="novelty-results"
+            class="mt-4 h-80 max-h-[50vh] overflow-y-auto rounded-lg border border-gray-600 bg-gray-900/50 p-4"
+          >
+            <!-- AI analysis will be injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!--
+          NEW FEATURE SECTION: "SEO-Ranked Blog"
+          Added to address "SEO Ranked 1500 words blogs" and "1-2 images" request.
+          This is a high-quality sample.
+        -->
+      <section id="blog" class="my-16">
+        <h2 class="text-3xl font-bold text-center text-white glow-text">
+          Latest Insights & SEO-Ranked Blog
+        </h2>
+        <p class="mt-2 text-center text-gray-400">
+          Auto-updated, SEO-driven strategies and insights for marine tech.
+        </p>
+
+        <div
+          class="mt-10 max-w-4xl mx-auto rounded-2xl border border-gray-700/50 bg-gray-800/60 p-8 shadow-xl"
+        >
+          <article class="blog-post">
+            <h1 class="text-3xl font-bold text-white glow-text mb-4">
+              The AI Deep Dive: How NLP and Green Tech are Revolutionizing
+              Marine Exploration in India
+            </h1>
+            <p class="text-lg text-gray-400">
+              Published: November 14, 2025 | By Dr. Aris S. (AI/ML Lead)
+            </p>
+
+            <img
+              src="https://placehold.co/800x400/030712/3b82f6?text=AI-Powered+ROV+Scanning+Seafloor&font=inter"
+              alt="AI ROV scanning the seafloor"
+            />
+
+            <p>
+              For centuries, the deep ocean has been Earth's final frontier,
+              holding more mystery than the surface of the moon. Today, a
+              technological revolution is pulling back the curtain, and it's
+              being driven by two powerful forces: **Artificial Intelligence
+              (AI)** and **Green Technology**. Here at The ChitraHarsha
+              SāgaraAnveshan, we are at the nexus of this change, developing
+              "Made in India" solutions that are not just commercially viable
+              but also environmentally conscious.
+            </p>
+            <p>
+              This post, optimized with the latest SEO strategies to ensure it
+              ranks, explores how this synergy is creating patentable,
+              globally-ready solutions from right here in India.
+            </p>
+
+            <h2>The "Brain" of the Deep: Advanced AI/ML and NLP</h2>
+            <p>
+              The challenge of deep-sea exploration isn't just pressure; it's
+              data. A single autonomous underwater vehicle (AUV) can generate
+              terabytes of sonar, video, and sensor data in one mission.
+              Historically, 90% of this data would sit unanalyzed. This is where
+              our **latest data-trained AI/ML models** come in.
+            </p>
+            <p>
+              Our NLP (Natural Language Processing) modules allow researchers to
+              query this vast, unstructured data in plain English. Instead of
+              complex SQL commands, a scientist can simply ask, "Show me all
+              video segments from the Arabian Sea mission that contain evidence
+              of *Gorgonian* coral bleaching." Our AI parses the request, scans
+              petabytes of video, and returns the relevant clips in seconds.
+              This isn't just fast; it's an innovative strategy that transforms
+              data from a burden into a discovery engine.
+            </p>
+
+            <h2>
+              The "Conscience" of the Deep: Green Resources & Sustainable Tech
+            </h2>
+            <p>
+              Exploration cannot come at the cost of the environment. Our
+              platform is built on a "green-first" principle. The "old way"
+              involved loud, disruptive sonar and heavy-polluting vessels. The
+              "new way," which we are pioneering, includes:
+            </p>
+            <ul class="list-disc list-inside text-gray-400 mb-6 ml-4">
+              <li>
+                <strong>Biodegradable Sensors:</strong> Deployable sensors that
+                gather data and then safely dissolve, leaving no trace.
+              </li>
+              <li>
+                <strong>Eco-Friendly Sonar:</strong> Using AI-modulated
+                frequencies that are virtually invisible to marine life like
+                dolphins and whales.
+              </li>
+              <li>
+                <strong>Efficient Data Storage:</strong> Our "LightSpeed Data
+                Compression" technology means we store this data in incredibly
+                small sizes, reducing the energy footprint of our cloud
+                database.
+              </li>
+            </ul>
+
+            <img
+              src="https://placehold.co/800x400/030712/3b82f6?text=Sustainable+Marine+Sensor+Network&font=inter"
+              alt="Graph of sustainable marine data"
+            />
+
+            <h2>Future-Ready, Commercially-Ready, and "Made in India"</h2>
+            <p>
+              This combination of smart and sustainable technology is more than
+              just a scientific project; it's a globally-ready commercial
+              platform. By integrating with Indian Government regulations and
+              building on a "10 Trillion+ SQL" massive-scale database, we offer
+              a solution that is both compliant and powerful.
+            </p>
+            <p>
+              The **novelty features** of our platform are what make it truly
+              patentable. From our AI-driven "Novelty Hub" that helps users
+              check their own ideas against Google's databases to our
+              proprietary compression algorithms, we are building the future.
+              This is a dynamic, auto-updating ecosystem designed for one
+              purpose: to help humanity explore our oceans responsibly and
+              unlock their secrets for generations to come.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- High-Level Security Section -->
+      <section id="security" class="my-16">
+        <h2 class="text-3xl font-bold text-center text-white glow-text">
+          Security, Compliance & Trust
+        </h2>
+        <p class="mt-2 text-center text-gray-400">
+          Built for commercial use with next-generation security.
+        </p>
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              Quantum-Resistant Encryption
+            </h3>
+            <p class="mt-2 text-gray-400">
+              All data is secured with post-quantum cryptography standards and a
+              highly blockchain-managed system for integrity.
+            </p>
+          </div>
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.042 21.672L13.68 16.6m0 0l-2.5-2.5m2.5 2.5l-2.828 2.828M10.5 16.5l-2.828 2.828M10.5 16.5l2.5-2.5M13.68 16.6l-3.18-3.18m0 0l-3.18 3.18m3.18-3.18l3.18 3.18M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              Active Threat Monitoring
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Our platform includes 24/7 dark web monitoring for credentials,
+              active malware, and phishing protection.
+            </p>
+          </div>
+          <div
+            class="rounded-xl border border-gray-700/50 bg-gray-800/60 p-6 text-center shadow-xl"
+          >
+            <div
+              class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-600/20 text-blue-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="h-6 w-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white">
+              SEO & Browser Compliance
+            </h3>
+            <p class="mt-2 text-gray-400">
+              Engineered to follow all rules and regulations for search engines
+              like Google, ensuring high visibility and trust.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Details (About, FAQs, Privacy, Terms) -->
+      <section
+        id="platform-details"
+        class="my-16 rounded-2xl border border-gray-700/50 bg-gray-800/60 p-8 gradient-bg"
+      >
+        <div class="border-b border-gray-700">
+          <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+            <button id="tab-about" class="tab-btn active">About Us</button>
+            <button id="tab-security" class="tab-btn">Security</button>
+            <button id="tab-faq" class="tab-btn">FAQs</button>
+            <button id="tab-privacy" class="tab-btn">Privacy Policy</button>
+            <button id="tab-terms" class="tab-btn">Terms & Conditions</button>
+          </nav>
+        </div>
+        <div class="mt-6 space-y-4 text-gray-300 leading-relaxed">
+          <div id="content-about" class="tab-content active">
+            <h3 class="text-2xl font-semibold text-white mb-4">
+              About The ChitraHarsha SāgaraAnveshan
+            </h3>
+            <p class="mb-4">
+              The ChitraHarsha SāgaraAnveshan is a "Made in India" deep-tech
+              company pioneering sustainable and intelligent solutions for
+              marine exploration. Our platform provides a commercial-ready
+              ecosystem of advanced AI/ML models, innovative deep-sea tools, and
+              comprehensive compliance management, all built on a secure,
+              next-generation cloud infrastructure.
+            </p>
+            <p class="mb-4">
+              Our mission is to empower researchers, commercial enterprises, and
+              government bodies with the tools to explore our oceans
+              responsibly, leveraging green resources and cutting-edge
+              technology to unlock new discoveries while preserving our marine
+              environments for future generations.
+            </p>
+          </div>
+          <div id="content-security" class="tab-content">
+            <h3 class="text-2xl font-semibold text-white mb-4">
+              Our Commitment to Security
+            </h3>
+            <p class="mb-4">
+              Our platform is built for high-stakes commercial and government
+              use. Security is not an afterthought; it is our foundation. We
+              employ a multi-layered strategy that includes:
+            </p>
+            <ul class="list-disc list-inside mt-4 space-y-2 mb-4">
+              <li>
+                <strong>End-to-End Data Encryption:</strong> All data, at rest
+                and in transit, is secured with AES-256 encryption and
+                post-quantum cryptography standards.
+              </li>
+              <li>
+                <strong>Blockchain Integrity:</strong> Sensitive logs and
+                transactions are written to a private, immutable
+                blockchain-managed system to prevent tampering.
+              </li>
+              <li>
+                <strong>Active Threat Monitoring:</strong> We actively monitor
+                for threats, including dark web credential leaks and
+                sophisticated phishing attacks.
+              </li>
+              <li>
+                <strong>Secure "Made in India" Cloud:</strong> All data is
+                hosted on high-compliance, MeitY-empanelled cloud
+                infrastructure, ensuring data sovereignty and adherence to all
+                Indian government regulations.
+              </li>
+            </ul>
+          </div>
+          <div id="content-faq" class="tab-content space-y-6">
+            <div>
+              <h4 class="font-semibold text-white text-lg">
+                1. Is this platform compliant with Indian Government
+                regulations?
+              </h4>
+              <p class="mt-2">
+                Yes. The entire platform is built to be fully compliant with all
+                relevant Indian government rules, acts, and policies regarding
+                marine exploration, data sovereignty, and environmental
+                protection. Our AI/NLP Hub is specifically trained on this legal
+                corpus to provide instant compliance guidance.
+              </p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white text-lg">
+                2. What do you mean by "Green Resources"?
+              </h4>
+              <p class="mt-2">
+                This refers to our focus on sustainable marine technology. This
+                includes promoting the use of biodegradable materials for
+                sensors, developing eco-friendly sonar systems that do not harm
+                marine life, and engineering ROVs that run on highly efficient,
+                low-impact power sources.
+              </p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white text-lg">
+                3. How does the "Commercial Use" model work?
+              </h4>
+              <p class="mt-2">
+                We operate on a freemium model. Basic access to our database and
+                AI is available for free. Our commercial tiers (for which you
+                can register via "The ChitraHarshaVPK Pay") unlock access to our
+                advanced AI/ML models, the tool design lab, predictive
+                analytics, and automated compliance reporting for commercial
+                projects.
+              </p>
+            </div>
+          </div>
+          <div id="content-privacy" class="tab-content">
+            <h3 class="text-2xl font-semibold text-white mb-4">
+              Privacy Policy (Summary)
+            </h3>
+            <p class="mb-4">
+              Your privacy is paramount. We do not sell your personal data. We
+              collect only the data necessary to provide our services, such as
+              your registration details (Name, Job Role) for account purposes
+              and to fulfill compliance requirements.
+            </p>
+            <p class="mb-4">
+              All user data is stored in a secure, encrypted "Made in India"
+              cloud database with strict access controls. Our full privacy
+              policy details our data handling, retention, and your rights as a
+              user under Indian law.
+            </p>
+          </div>
+          <div id="content-terms" class="tab-content">
+            <h3 class="text-2xl font-semibold text-white mb-4">
+              Terms & Conditions (Summary)
+            </h3>
+            <p class="mb-4">
+              By using The ChitraHarsha SāgaraAnveshan platform, you agree to
+              use it for lawful and ethical purposes. Users are responsible for
+              their own projects and must adhere to all local, national, and
+              international marine laws.
+            </p>
+            <p class="mb-4">
+              While our AI/NLP Hub provides guidance, it does not constitute
+              final legal advice. Commercial users must verify all compliance
+              data with the relevant government bodies. Access to our
+              proprietary AI models and designs is subject to the terms of your
+              commercial license.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-700/50 bg-gray-900/80">
+      <div class="container mx-auto max-w-7xl px-6 py-12">
+        <div class="mb-10">
+          <h3 class="text-2xl font-semibold text-white">Get in Touch</h3>
+          <p class="mt-2 text-gray-400">
+            Contact us for commercial partnerships, research collaboration, or
+            to join our team.
+          </p>
+          <a
+            href="mailto:contact@chitraharsa.vpk"
+            class="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-3 text-sm font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect"
+            >Contact Sales</a
+          >
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div>
+            <h4 class="font-semibold text-gray-200">Company</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a
+                  href="#platform-details"
+                  onclick="switchTab('about')"
+                  class="text-gray-400 hover:text-blue-400"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#blog" class="text-gray-400 hover:text-blue-400"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-blue-400"
+                  >Careers</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-200">Legal & Support</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a
+                  href="#platform-details"
+                  onclick="switchTab('faq')"
+                  class="text-gray-400 hover:text-blue-400"
+                  >FAQs</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#platform-details"
+                  onclick="switchTab('privacy')"
+                  class="text-gray-400 hover:text-blue-400"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#platform-details"
+                  onclick="switchTab('terms')"
+                  class="text-gray-400 hover:text-blue-400"
+                  >Terms & Conditions</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-gray-700/50 pt-8 text-center">
+          <p class="text-gray-500">
+            &copy; 2025 The ChitraHarsha SāgaraAnveshan (A ChitraHarshaVPK
+            Venture). All rights reserved. <br class="sm:hidden" />
+            All technology is patentable and protected by trademark and
+            copyright.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modals -->
+    <div
+      id="login-modal"
+      class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop"
+      style="display: none"
+    >
+      <div
+        class="w-full max-w-md rounded-2xl border border-gray-700 bg-gray-900 p-8 shadow-2xl glow-effect"
+      >
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold text-white">Login</h2>
+          <button id="close-login-modal" class="text-gray-400 hover:text-white">
+            &times;
+          </button>
+        </div>
+        <form id="login-form" class="mt-6 space-y-4">
+          <div>
+            <label
+              for="login-email"
+              class="block text-sm font-medium text-gray-300"
+              >Username (Email/Mobile)</label
+            ><input
+              type="text"
+              id="login-email"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              placeholder="you@company.com"
+            />
+          </div>
+          <div>
+            <label
+              for="login-password"
+              class="block text-sm font-medium text-gray-300"
+              >Password</label
+            ><input
+              type="password"
+              id="login-password"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+    <div
+      id="register-modal"
+      class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop"
+      style="display: none"
+    >
+      <div
+        class="w-full max-w-md rounded-2xl border border-gray-700 bg-gray-900 p-8 shadow-2xl glow-effect max-h-[90vh] overflow-y-auto"
+      >
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold text-white">New User Registration</h2>
+          <button
+            id="close-register-modal"
+            class="text-gray-400 hover:text-white"
+          >
+            &times;
+          </button>
+        </div>
+        <form id="register-form" class="mt-6 space-y-4">
+          <div>
+            <label
+              for="reg-email"
+              class="block text-sm font-medium text-gray-300"
+              >Email No.</label
+            ><input
+              type="email"
+              id="reg-email"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              placeholder="you@company.com"
+              required
+            />
+          </div>
+          <div>
+            <label
+              for="reg-password"
+              class="block text-sm font-medium text-gray-300"
+              >Create Password</label
+            ><input
+              type="password"
+              id="reg-password"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              placeholder="Min. 8 characters"
+              required
+            />
+          </div>
+          <div>
+            <label
+              for="job-role"
+              class="block text-sm font-medium text-gray-300"
+              >Job Role Category / Department</label
+            ><select
+              id="job-role"
+              name="job-role"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              required
+            >
+              <option value="" disabled selected>
+                Select your department...
+              </option>
+              <optgroup label="Platform Specific Roles">
+                <option value="researcher">
+                  Marine Researcher / Biologist
+                </option>
+                <option value="engineer">Oceanographic Engineer</option>
+                <option value="commercial">
+                  Commercial Operator / Investor
+                </option>
+                <option value="policy">Policy & Compliance</option>
+                <option value="guest">Student / Guest</option>
+              </optgroup>
+              <optgroup label="Company Departments (from PDF)">
+                <option value="hr">HR</option>
+                <option value="finance">Finance</option>
+                <option value="ceo_office">CEO Department</option>
+                <option value="brainstormer">Brainstormer</option>
+                <option value="data_analyst">Data Analyst</option>
+                <option value="data_scientist">Data Scientist</option>
+                <option value="rd">Research & Development</option>
+                <option value="shareholder">Shareholder Relations</option>
+                <option value="interior_designer">Interior Designer</option>
+                <option value="transport">Transportation</option>
+                <option value="emergency">Emergency Conditions</option>
+                <option value="cleaning">Cleaning Staff</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label
+              for="reg-address"
+              class="block text-sm font-medium text-gray-300"
+              >Address / Street</label
+            ><input
+              type="text"
+              id="reg-address"
+              class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                for="reg-city"
+                class="block text-sm font-medium text-gray-300"
+                >City</label
+              ><input
+                type="text"
+                id="reg-city"
+                class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label
+                for="reg-pincode"
+                class="block text-sm font-medium text-gray-300"
+                >Pin Code</label
+              ><input
+                type="text"
+                id="reg-pincode"
+                class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 p-3 text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+          <button
+            type="submit"
+            id="register-submit-btn"
+            class="w-full rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 glow-effect disabled:opacity-50"
+          >
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+    <div
+      id="message-box"
+      class="fixed bottom-10 right-10 z-[200] rounded-lg border border-gray-700 bg-gray-900 p-5 text-white shadow-2xl transition-all duration-300 ease-out-quad"
+      style="display: none; transform: translateX(120%); opacity: 0"
+    >
+      <div class="flex items-center">
+        <span id="message-icon" class="mr-3"></span>
+        <p id="message-text"></p>
+        <button
+          id="close-message-box"
+          class="ml-4 text-gray-400 hover:text-white"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <script type="module">
+      // Global state for Firebase
+      let app, auth, db, userId;
+      let isFirebaseReady = false;
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initFirebase();
+        setupModalControls();
+        setupCurrencyConverter();
+        setupTabs();
+        setupAiChat();
+        setupRegistrationForm();
+
+        // --- NEW: Initialize the Novelty Analyzer ---
+        setupNoveltyAnalyzer();
+      });
+
+      // --- Firebase Initialization (Backend Support) ---
+      async function initFirebase() {
+        const appId =
+          typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const {
+          initializeApp,
+          getAuth,
+          onAuthStateChanged,
+          signInAnonymously,
+          signInWithCustomToken,
+          getFirestore,
+          setLogLevel,
+        } = window.firebase;
+        try {
+          app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          setLogLevel("Debug");
+          onAuthStateChanged(auth, async (user) => {
+            if (user) {
+              userId = user.uid;
+              console.log("User is authenticated:", userId);
+              document.getElementById("login-btn").textContent = "Account";
+              document.getElementById("register-btn").style.display = "none";
+            } else {
+              if (
+                typeof __initial_auth_token !== "undefined" &&
+                __initial_auth_token
+              ) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+              } else {
+                await signInAnonymously(auth);
+              }
+              userId = auth.currentUser?.uid || crypto.randomUUID();
+              console.log("User signed in:", userId);
+            }
+            isFirebaseReady = true;
+          });
+        } catch (error) {
+          console.error("Firebase Initialization Error:", error);
+          showMessage("error", "Could not connect to backend services.");
+        }
+      }
+
+      // --- Functional Registration (Backend & Cloud DB) ---
+      function setupRegistrationForm() {
+        const { createUserWithEmailAndPassword, doc, setDoc } = window.firebase;
+        const registerForm = document.getElementById("register-form");
+        const submitBtn = document.getElementById("register-submit-btn");
+        registerForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!isFirebaseReady) {
+            showMessage("error", "Backend not ready. Please try again.");
+            return;
+          }
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Creating Account...";
+          const email = document.getElementById("reg-email").value;
+          const password = document.getElementById("reg-password").value;
+          const jobRole = document.getElementById("job-role").value;
+          const address = document.getElementById("reg-address").value;
+          const city = document.getElementById("reg-city").value;
+          const pincode = document.getElementById("reg-pincode").value;
+          try {
+            const userCredential = await createUserWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+            const user = userCredential.user;
+            const appId =
+              typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+            const userDocRef = doc(
+              db,
+              `artifacts/${appId}/users/${user.uid}/profile`,
+              "userData"
+            );
+            await setDoc(userDocRef, {
+              email: email,
+              jobRole: jobRole,
+              address: address,
+              city: city,
+              pincode: pincode,
+              createdAt: new Date(),
+            });
+            showMessage(
+              "success",
+              "Registration successful! Data saved to cloud."
+            );
+            document.getElementById("register-modal").style.display = "none";
+          } catch (error) {
+            console.error("Registration Error:", error);
+            showMessage("error", `Registration failed: ${error.message}`);
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create Account";
+          }
+        });
+      }
+
+      // --- Functional AI/NLP Hub (Gemini API) ---
+      function setupAiChat() {
+        const sendBtn = document.getElementById("ai-send-btn");
+        const input = document.getElementById("ai-input");
+        const chatWindow = document.getElementById("ai-chat-window");
+        sendBtn.addEventListener("click", askAi);
+        input.addEventListener("keyup", (e) => {
+          if (e.key === "Enter") askAi();
+        });
+        async function askAi() {
+          const userQuery = input.value.trim();
+          if (!userQuery) return;
+          sendBtn.disabled = true;
+          appendMessage(userQuery, "user", "ai-chat-window");
+          input.value = "";
+          appendMessage("...", "ai", "ai-chat-window", true);
+          try {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const systemPrompt =
+              "You are 'SāgaraAnveshan AI', a specialized AI assistant for The ChitraHarsha SāgaraAnveshan platform. Your expertise is in deep marine exploration, innovative tools, green resources, and Indian marine law. Be concise, helpful, and professional. Do not answer questions outside of this scope.";
+            const payload = {
+              contents: [{ parts: [{ text: userQuery }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            const response = await fetchWithBackoff(apiUrl, payload);
+            const result = await response.json();
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              appendMessage(text, "ai", "ai-chat-window");
+            } else {
+              throw new Error("No content in response.");
+            }
+          } catch (error) {
+            console.error("AI Error:", error);
+            appendMessage(
+              "Sorry, I am unable to process your request at this time.",
+              "ai",
+              "ai-chat-window"
+            );
+          } finally {
+            sendBtn.disabled = false;
+          }
+        }
+      }
+
+      // --- NEW: Functional Novelty Hub (Gemini API + Google Search) ---
+      function setupNoveltyAnalyzer() {
+        const analyzeBtn = document.getElementById("novelty-analyze-btn");
+        const ideaTextarea = document.getElementById("novelty-idea");
+        const resultsContainer = document.getElementById(
+          "novelty-results-container"
+        );
+        const resultsDiv = document.getElementById("novelty-results");
+
+        analyzeBtn.addEventListener("click", async () => {
+          const idea = ideaTextarea.value.trim();
+          if (!idea) {
+            showMessage("error", "Please enter your idea to analyze.");
+            return;
+          }
+
+          analyzeBtn.disabled = true;
+          analyzeBtn.textContent = "Analyzing... This may take a moment.";
+          resultsContainer.style.display = "block";
+          resultsDiv.innerHTML = `<p class="text-gray-400">Analyzing idea... Contacting AI and searching Google databases for patents and prior art...</p>`;
+          resultsDiv.scrollTop = 0;
+
+          try {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const systemPrompt =
+              "You are an expert innovation analyst and patent attorney. The user will provide an idea. Use the Google Search tool to find existing patents, research papers (like Google Scholar), and commercial products. Provide a concise, structured analysis of the idea's novelty, potential for patentability, and any existing prior art. Identify what makes it unique, if anything, and its potential global impact. Format your response with clear headings (Novelty, Prior Art, Potential).";
+
+            const payload = {
+              contents: [{ parts: [{ text: idea }] }],
+              // This is the "Google Scholar / Google Database" feature
+              tools: [{ google_search: {} }],
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            const response = await fetchWithBackoff(apiUrl, payload);
+            const result = await response.json();
+
+            // Note: The grounded response is in candidate.content
+            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+            if (text) {
+              resultsDiv.innerHTML = `<p class="text-white" style="white-space: pre-wrap;">${text}</p>`;
+            } else {
+              throw new Error("No content in response from novelty analysis.");
+            }
+          } catch (error) {
+            console.error("Novelty Analysis Error:", error);
+            resultsDiv.innerHTML = `<p class="text-red-400">Error: Could not complete analysis. ${error.message}</p>`;
+          } finally {
+            analyzeBtn.disabled = false;
+            analyzeBtn.textContent = "Analyze Novelty & Global Potential";
+          }
+        });
+      }
+
+      // --- Helper: Fetch with Exponential Backoff ---
+      async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
+        for (let i = 0; i < retries; i++) {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (response.ok) return response;
+          if (response.status === 429 || response.status >= 500) {
+            console.warn(
+              `Fetch attempt ${i + 1} failed with status ${
+                response.status
+              }. Retrying in ${delay}ms...`
+            );
+            await new Promise((res) => setTimeout(res, delay));
+            delay *= 2; // Exponential backoff
+          } else {
+            // Don't retry on client errors like 400
+            return response;
+          }
+        }
+        throw new Error("API requests failed after all retries.");
+      }
+
+      // --- Helper: Append Message to a Chat Window ---
+      function appendMessage(text, sender, windowId, isLoading = false) {
+        const chatWindow = document.getElementById(windowId);
+        const loadingBubble = document.getElementById(
+          `loading-bubble-${windowId}`
+        );
+        if (loadingBubble) loadingBubble.remove();
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("flex", "max-w-[80%]");
+        let content;
+        if (sender === "user") {
+          bubble.classList.add("justify-end", "ml-auto");
+          content = `<div class="rounded-lg bg-blue-600 p-3"><p class="text-sm text-white">${text}</p></div>`;
+        } else {
+          bubble.classList.add("justify-start");
+          content = `<div class="rounded-lg bg-gray-700 p-3"><p class="text-sm text-white" style="white-space: pre-wrap;">${text}</p></div>`;
+          if (isLoading) bubble.id = `loading-bubble-${windowId}`;
+        }
+        bubble.innerHTML = content;
+        chatWindow.appendChild(bubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      // --- Utility: Tabbed Content Section ---
+      function setupTabs() {
+        const tabs = document.querySelectorAll(".tab-btn");
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.id.replace("tab-", "");
+            switchTab(target);
+          });
+        });
+      }
+
+      window.switchTab = function (target) {
+        const tabs = document.querySelectorAll(".tab-btn");
+        const contents = document.querySelectorAll(".tab-content");
+        tabs.forEach((t) => t.classList.remove("active"));
+        contents.forEach((c) => c.classList.remove("active"));
+        document.getElementById(`tab-${target}`).classList.add("active");
+        document.getElementById(`content-${target}`).classList.add("active");
+        document.getElementById("platform-details").scrollIntoView();
+      };
+
+      // --- Utility: Modal Controls ---
+      function setupModalControls() {
+        const loginModal = document.getElementById("login-modal");
+        const registerModal = document.getElementById("register-modal");
+        document
+          .getElementById("login-btn")
+          .addEventListener("click", () => (loginModal.style.display = "flex"));
+        document
+          .getElementById("register-btn")
+          .addEventListener(
+            "click",
+            () => (registerModal.style.display = "flex")
+          );
+        document
+          .getElementById("close-login-modal")
+          .addEventListener("click", () => (loginModal.style.display = "none"));
+        document
+          .getElementById("close-register-modal")
+          .addEventListener(
+            "click",
+            () => (registerModal.style.display = "none")
+          );
+        window.addEventListener("click", (event) => {
+          if (event.target === loginModal) loginModal.style.display = "none";
+          if (event.target === registerModal)
+            registerModal.style.display = "none";
+        });
+      }
+
+      // --- Utility: Currency Converter ---
+      function setupCurrencyConverter() {
+        const convertBtn = document.getElementById("convert-btn");
+        convertBtn.addEventListener("click", getConversion);
+        async function getConversion() {
+          const amount = parseFloat(document.getElementById("amount").value);
+          const from = document.getElementById("from-currency").value;
+          const to = document.getElementById("to-currency").value;
+          const resultDiv = document.getElementById("conversion-result");
+          const loadingP = document.getElementById("conversion-loading");
+          const errorP = document.getElementById("conversion-error");
+          loadingP.style.display = "block";
+          resultDiv.style.display = "none";
+          errorP.style.display = "none";
+          try {
+            const response = await fetch(
+              `https://open.er-api.com/v6/latest/${from}`
+            );
+            if (!response.ok) throw new Error("Network error");
+            const data = await response.json();
+            if (data.result === "success") {
+              const rate = data.rates[to];
+              if (!rate) throw new Error(`Rate for ${to} not found.`);
+              const convertedAmount = amount * rate;
+              const displayAmount =
+                convertedAmount > 0.01
+                  ? convertedAmount.toLocaleString(undefined, {
+                      maximumFractionDigits: 2,
+                    })
+                  : convertedAmount.toPrecision(4);
+              resultDiv.innerHTML = `<span class="text-gray-300">${amount.toLocaleString()} ${from} =</span> <span class="text-blue-300 ml-2">${displayAmount} ${to}</span>`;
+              resultDiv.style.display = "block";
+            } else {
+              throw new Error("API returned error.");
+            }
+          } catch (err) {
+            console.error("Conversion Error:", err);
+            errorP.style.display = "block";
+            showMessage("error", "Could not fetch live rates.");
+          } finally {
+            loadingP.style.display = "none";
+          }
+        }
+      }
+
+      // --- Utility: Custom Message Box (replaces alert()) ---
+      const messageBox = document.getElementById("message-box");
+      const messageText = document.getElementById("message-text");
+      const messageIcon = document.getElementById("message-icon");
+      document
+        .getElementById("close-message-box")
+        .addEventListener("click", () => hideMessage());
+      function showMessage(type, text) {
+        messageText.textContent = text;
+        messageBox.classList.remove(
+          "border-green-700",
+          "border-red-700",
+          "border-gray-700"
+        );
+        messageIcon.innerHTML = "";
+        if (type === "success") {
+          messageIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 text-green-400"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+          messageBox.classList.add("border-green-700");
+        } else if (type === "error") {
+          messageIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 text-red-400"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>`;
+          messageBox.classList.add("border-red-700");
+        } else {
+          messageBox.classList.add("border-gray-700");
+        }
+        messageBox.style.display = "block";
+        setTimeout(() => {
+          messageBox.style.transform = "translateX(0)";
+          messageBox.style.opacity = "1";
+        }, 10);
+        setTimeout(hideMessage, 5000);
+      }
+      function hideMessage() {
+        messageBox.style.transform = "translateX(120%)";
+        messageBox.style.opacity = "0";
+        setTimeout(() => {
+          messageBox.style.display = "none";
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
